@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use these benchmarks or UTE-1, please cite the paper below."
+title: "Cloud and On-Premises Deployment of Uzbek Legal RAG via Targeted Retriever Fine-Tuning"
+authors:
+  - family-names: Danielyan
+    given-names: Tatul
+    affiliation: Metric AI Lab
+  - family-names: Avetisyan
+    given-names: Mariam
+    affiliation: Metric AI Lab
+  - family-names: Davtyan
+    given-names: Hrant
+    affiliation: Metric AI Lab
+preferred-citation:
+  type: conference-paper
+  title: "Cloud and On-Premises Deployment of Uzbek Legal RAG via Targeted Retriever Fine-Tuning"
+  authors:
+    - family-names: Danielyan
+      given-names: Tatul
+    - family-names: Avetisyan
+      given-names: Mariam
+    - family-names: Davtyan
+      given-names: Hrant
+  collection-title: "Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing: Industry Track"
+  publisher:
+    name: Association for Computational Linguistics
+  year: 2026

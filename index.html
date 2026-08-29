@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uzbek Legal RAG</title>
+<meta name="description" content="UTE-1 and two Uzbek legal-RAG benchmarks, from a production legal assistant deployed in cloud and on-premises regimes. EMNLP 2026 Industry Track.">
+<meta property="og:title" content="Uzbek Legal RAG — fine-tune the retriever, rent the generator">
+<meta property="og:description" content="UTE-1, a state-of-the-art open Uzbek text embedder, plus retrieval and end-to-end QA benchmarks for Uzbek legal RAG.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,300..600;1,7..72,300&display=swap">
+<link rel="stylesheet" href="assets/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%232260ae'/><text x='16' y='23' font-family='Georgia,serif' font-size='20' fill='white' text-anchor='middle'>§</text></svg>">
+</head>
+<body>
+
+<button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch colour theme">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="4.2"></circle>
+    <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"></path>
+  </svg>
+</button>
+
+<main class="frame">
+
+  <header class="head">
+    <p class="eyebrow">EMNLP 2026 · Industry Track</p>
+    <h1>Cloud and On-Premises Deployment of Uzbek Legal RAG via Targeted Retriever Fine-Tuning</h1>
+    <p class="authors">
+      Tatul Danielyan · Mariam Avetisyan · Hrant Davtyan
+    </p>
+
+    <div class="btn-row">
+      <a class="btn btn--primary" href="https://arxiv.org/abs/XXXX.XXXXX">
+        <img class="btn__fav" src="assets/icons/arxiv.png" alt="" width="16" height="16">arXiv
+      </a>
+      <a class="btn" href="https://huggingface.co/metricailab/UTE-1">
+        <span class="btn__ico" aria-hidden="true">🤗</span>Model
+      </a>
+      <a class="btn" href="https://metricailab.com">
+        <img class="btn__fav" src="assets/icons/metricailab.png" alt="" width="16" height="16">Metric AI Lab
+      </a>
+      <a class="btn" href="https://tuzuk.ai">
+        <img class="btn__fav" src="assets/icons/tuzuk.png" alt="" width="16" height="16">Tuzuk.AI
+      </a>
+    </div>
+  </header>
+
+  <section class="abstract">
+    <p class="kicker">Abstract</p>
+    <p>
+      We report on building and operating a retrieval-augmented legal assistant for Uzbek that must run in
+      two regimes: a managed cloud service that maximises answer quality within a per-token cost ceiling,
+      and an on-premises deployment for clients whose legal data may not leave their infrastructure,
+      restricting us to open-weight models on limited local hardware under latency constraints.
+    </p>
+    <p>
+      Because no evaluation existed for this setting, we build two domain benchmarks — a retrieval benchmark
+      of <strong>178 expert-annotated legal queries</strong> with gold provision spans, and an end-to-end benchmark of
+      <strong>504 expert-curated question–answer pairs</strong> scored by an LLM judge validated against human
+      judgments and against an independent-family judge. Applying them under each regime, we find the
+      open-versus-proprietary gap is small and cheaply closed by fine-tuning. We therefore train
+      <strong>UTE-1</strong>, a state-of-the-art text embedder among open models for Uzbek, and release our
+      benchmarks, evaluation code and the fine-tuned embedder.
+    </p>
+    <p class="thesis">
+      The transferable lesson: in low-resource legal RAG, <em>fine-tune the retriever once and reuse it;
+      rent or swap the generator.</em>
+    </p>
+  </section>
+
+  <section class="figures" aria-label="Key results">
+    <div class="figure">
+      <p class="figure__n">91.6<small>%</small></p>
+      <p class="figure__k">UTE-1 top-5 retrieval — state of the art among open embedders</p>
+    </div>
+    <div class="figure">
+      <p class="figure__n">&gt;+4<small>%</small></p>
+      <p class="figure__k">over its base model, closing about half the gap to the proprietary leader</p>
+    </div>
+    <div class="figure">
+      <p class="figure__n">6.6<small>×</small></p>
+      <p class="figure__k">cheaper than the frontier tier, and scoring higher</p>
+    </div>
+    <div class="figure">
+      <p class="figure__n figure__n--word">Sovereign</p>
+      <p class="figure__k">the whole stack runs on client hardware — no legal data leaves the building</p>
+    </div>
+  </section>
+
+  <!-- ============ LEADERBOARD 1 ============ -->
+  <section class="slab">
+    <div class="slab__hd">
+      <div>
+        <p class="slab__title">Embedders</p>
+        <p class="slab__sub">Top-5 accuracy on our 178-query in-domain legal benchmark · nDCG@5 on Uzbek MTEB</p>
+      </div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Filter">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="open" aria-pressed="false">Open only</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span class="legend__item"><span class="legend__sw" style="background:var(--s-open)"></span>Open weights</span>
+      <span class="legend__item"><span class="legend__sw" style="background:var(--s-api)"></span>Proprietary API</span>
+    </div>
+
+    <div class="slab__scroll">
+      <table class="lb" id="embTable">
+        <thead>
+          <tr>
+            <th class="col-rank">#</th>
+            <th class="col-name">Embedder</th>
+            <th class="col-bar">In-domain top-5</th>
+            <th>MTEB[UZ]</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ============ LEADERBOARD 2 ============ -->
+  <section class="slab">
+    <div class="slab__hd">
+      <div>
+        <p class="slab__title">Generators, end to end</p>
+        <p class="slab__sub">All 504 QA items, scored by a family-independent LLM judge</p>
+      </div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Filter generators">
+          <button type="button" data-gfilter="all" aria-pressed="true">All</button>
+          <button type="button" data-gfilter="open" aria-pressed="false">Open weights</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="legend">
+      <span class="legend__item"><span class="legend__sw" style="background:var(--s-open)"></span>Open weights</span>
+      <span class="legend__item"><span class="legend__sw" style="background:var(--s-api)"></span>Proprietary API</span>
+    </div>
+
+    <div class="slab__scroll">
+      <table class="lb" id="genTable">
+        <thead>
+          <tr>
+            <th class="col-rank">#</th>
+            <th class="col-name">Generator</th>
+            <th>Retriever</th>
+            <th class="col-bar">Overall</th>
+            <th>Compl.</th>
+            <th>Ctx.&nbsp;acc.</th>
+            <th>Halluc.-free</th>
+            <th>Legal&nbsp;compr.</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="slab__ft">
+      Deployed stacks: <span class="mono-inline">gemini-embedding-001 + gemini-3-flash</span> in the cloud,
+      <span class="mono-inline">UTE-1 + qwen3.6-35b-a3b</span> on-premises.
+    </p>
+  </section>
+
+  <section class="cite">
+    <div class="bibtex">
+      <button class="copy-btn" id="copyBib" type="button">Copy</button>
+      <pre id="bibtex">@inproceedings{danielyan2026uzbeklegalrag,
+  title     = {Cloud and On-Premises Deployment of Uzbek Legal RAG
+               via Targeted Retriever Fine-Tuning},
+  author    = {Danielyan, Tatul and Avetisyan, Mariam and Davtyan, Hrant},
+  booktitle = {Proceedings of the 2026 Conference on Empirical Methods
+               in Natural Language Processing: Industry Track},
+  year      = {2026},
+  publisher = {Association for Computational Linguistics}
+}</pre>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <p>Metric AI Lab · <a href="mailto:hrant@metricailab.com">hrant@metricailab.com</a></p>
+    <p>An information-retrieval aid, not a substitute for qualified legal counsel.</p>
+  </footer>
+
+</main>
+
+<script src="assets/data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
